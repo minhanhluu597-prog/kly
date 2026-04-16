@@ -1,0 +1,263 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hoa 12 Tháng — Symphony Blooms</title>
+    <link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+        :root{
+            --bg-color: #121A12;
+            --bg-accent: #1A241A;
+            --gold: #C9A96E;
+            --gold-light: #E8D5B0;
+            --cream: #FAF6EF;
+            --muted: rgba(250, 246, 239, 0.5);
+        }
+        html{scroll-behavior:smooth;}
+        body{
+            font-family: 'Quicksand', sans-serif; 
+            background:var(--bg-color); 
+            color:var(--cream); 
+            overflow-x:hidden;
+            cursor: none; 
+        }
+
+        /* --- HIỆU ỨNG CHUỘT LẤP LÁNH --- */
+        .sparkle {
+            position: fixed; width: 6px; height: 6px;
+            background-color: var(--gold); border-radius: 50%;
+            pointer-events: none; z-index: 99999;
+            animation: sparkle-fade 0.8s linear forwards;
+            box-shadow: 0 0 5px var(--gold), 0 0 10px var(--gold-light);
+        }
+        @keyframes sparkle-fade {
+            0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+            100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+        }
+
+        /* NAVIGATION */
+        nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.5rem 4rem;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(18,26,18,.95),transparent);backdrop-filter:blur(10px);transition:all .4s ease;}
+        nav.scrolled{background:rgba(18,26,18,.98);padding:1rem 4rem;border-bottom:1px solid rgba(201,169,110,.15);}
+        .logo{font-family: 'Charmonman', cursive; font-size: 1.8rem; font-weight: 700; color: var(--gold); text-decoration: none;}
+        .logo span{color: var(--cream); font-weight: 400;}
+        .nav-links{display:flex;gap:2.5rem;list-style:none;}
+        .nav-links a{font-size:.75rem; letter-spacing:.15em; text-transform:uppercase; color:var(--cream); text-decoration:none; opacity:.7; transition:.3s;}
+        .nav-links a:hover, .nav-links a.active{opacity:1; color:var(--gold);}
+        .nav-cta {font-weight: 600; text-decoration: none; color: var(--gold); border: 1px solid var(--gold); padding: .6rem 1.2rem; font-size: .7rem; border-radius: 50px; transition: 0.3s;}
+
+        /* HEADER */
+        .page-header{height: 60vh; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; background: linear-gradient(to bottom, rgba(18,26,18,0.6), var(--bg-color)), url('https://images.unsplash.com/photo-1525228181673-8a35607b6a48?auto=format&fit=crop&q=80&w=2070') center/cover; background-attachment: fixed;}
+        .page-header h1{font-family: 'Charmonman', cursive; font-size: clamp(2.5rem, 6vw, 4.2rem); color: var(--gold-light); margin-top: 1rem; letter-spacing: 2px;}
+        .page-tag{font-size: .65rem; letter-spacing: .8em; text-transform: uppercase; color: var(--gold); font-weight: 600; opacity: 0.8;}
+
+        /* CALENDAR SECTION */
+        .calendar-section{padding: 8rem 4rem; max-width: 1200px; margin: 0 auto;}
+        .month-item{display: flex; align-items: center; justify-content: center; gap: 8vw; margin-bottom: 15rem; position: relative;}
+        .month-item:nth-child(even){flex-direction: row-reverse;}
+        
+        .month-img-wrapper{flex: 0 0 350px; aspect-ratio: 4/5; overflow: hidden; border: 1px solid rgba(201,169,110,0.1); position: relative; background: var(--bg-accent); box-shadow: 0 20px 40px rgba(0,0,0,0.4); border-radius: 4px;}
+        .month-img{width: 100%; height: 100%; object-fit: cover; transition: 2s; opacity: 0.9;}
+        .month-item:hover .month-img{transform: scale(1.08); opacity: 1;}
+
+        .month-info{flex: 1; position: relative;}
+        .month-number{font-family: 'Charmonman', cursive; font-size: 7rem; color: rgba(201,169,110,0.05); line-height: 1; position: absolute; top: -3.5rem; left: -1rem; pointer-events: none;}
+        .month-item:nth-child(even) .month-number{left: auto; right: -1rem;}
+
+        .month-name{font-family: 'Charmonman', cursive; font-size: 2.5rem; color: var(--gold); margin-bottom: 0.5rem;}
+        .flower-type{font-size: .6rem; letter-spacing: .5em; text-transform: uppercase; color: var(--cream); display: block; margin-bottom: 1.5rem; font-weight: 600; opacity: 0.8;}
+        .flower-desc{font-size: 0.9rem; color: var(--muted); line-height: 2; font-style: italic; max-width: 400px;}
+        .month-item:nth-child(even) {text-align: right;}
+        .month-item:nth-child(even) .flower-desc{margin-left: auto;}
+
+        footer{padding: 5rem 0; border-top: 1px solid rgba(201,169,110,0.05); text-align: center; background: #0D130D;}
+        .footer-logo{font-family: 'Charmonman', cursive; font-size: 1.6rem; color: var(--gold); margin-bottom: 1rem;}
+
+        /* REVEAL ANIMATION */
+        .reveal{opacity:0; transform:translateY(40px); transition: 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94);}
+        .reveal.visible{opacity:1; transform:translateY(0);}
+
+        @media (max-width: 1024px) {
+            .month-item, .month-item:nth-child(even) { flex-direction: column; gap: 2rem; text-align: center; margin-bottom: 8rem;}
+            .month-img-wrapper { width: 100%; max-width: 320px; }
+            .nav-links, .nav-cta { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="index.html" class="logo">Symphony <span>Blooms</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Trang Chủ</a></li>
+    <li><a href="hoa-12-thang.html" class="active">Hoa 12 Tháng</a></li>
+    <li><a href="bo-suu-tap.html">Bộ Sưu Tập</a></li>
+    <li><a href="nghe-thuat.html">Nghệ Thuật</a></li>
+    <li><a href="lien-he.html">Liên Hệ</a></li>
+  </ul>
+  <a href="lien-he.html" class="nav-cta">LIÊN HỆ</a>
+</nav>
+
+<header class="page-header">
+  <span class="page-tag">Seasonal Anthology</span>
+  <h1>Giai Điệu Thời Gian</h1>
+</header>
+
+<section class="calendar-section">
+  <div class="month-item reveal">
+    <div class="month-number">01</div>
+    <div class="month-img-wrapper"><img src="https://hoanghamobile.com/tin-tuc/wp-content/uploads/2024/03/anh-hoa-Tulip-43.jpg"></div>
+    <div class="month-info">
+      <h2 class="month-name">Tháng Giêng</h2>
+      <span class="flower-type">Tulip Pháp</span>
+      <p class="flower-desc">Kiêu sa và rực rỡ, những cánh Tulip Pháp vươn mình trong nắng sớm, khởi đầu một năm mới đầy hy vọng.</p>
+    </div>
+  </div>
+
+  <div class="month-item reveal">
+    <div class="month-number">02</div>
+    <div class="month-img-wrapper"><img src="https://kimkieuflower.vn/Content/Images/uploaded/cach-bao-quan-hong-ohara/hh.jpg"></div>
+    <div class="month-info">
+      <h2 class="month-name">Tháng Hai</h2>
+      <span class="flower-type">Hồng O'Hara</span>
+      <p class="flower-desc">Biểu tượng của tình yêu vĩnh cửu với hương thơm nồng nàn và vẻ đẹp cổ điển từ châu Âu.</p>
+    </div>
+  </div>
+
+  <div class="month-item reveal">
+    <div class="month-number">03</div>
+    <div class="month-img-wrapper"><img src="https://cdn.litiflorist.com/upload/1743746240967.png" class="month-img"></div>
+    <div class="month-info">
+      <h2 class="month-name">Tháng Ba</h2>
+      <span class="flower-type">Hoa Loa Kèn</span>
+      <p class="flower-desc">Vẻ đẹp thanh tao, tinh khôi len lỏi khắp phố phường Hà Nội báo hiệu mùa giao mùa dịu nhẹ.</p>
+    </div>
+  </div>
+
+  <div class="month-item reveal">
+    <div class="month-number">04</div>
+    <div class="month-img-wrapper"><img src="https://file.hstatic.net/200000455983/file/y-nghia-hoa-huong-duong_8830d2175f354758912bd679c4bbf845_grande.png"></div>
+    <div class="month-info">
+      <h2 class="month-name">Tháng Tư</h2>
+      <span class="flower-type">Hoa Hướng Dương</span>
+      <p class="flower-desc">Đón lấy ánh mặt trời rực rỡ, đó đóa hướng dương mang đến năng lượng ấm áp.</p>
+    </div>
+  </div>
+
+  <div class="month-item reveal">
+    <div class="month-number">05</div>
+    <div class="month-img-wrapper"><img src="https://thanhnienviet.mediacdn.vn/zoom/700_438/uploads/2022_08/image-20220805153031-1.jpeg"></div>
+    <div class="month-info">
+      <h2 class="month-name">Tháng Năm</h2>
+      <span class="flower-type">Hoa Mẫu Đơn</span>
+      <p class="flower-desc">Nữ hoàng của các loài hoa, mang trong mình vẻ đẹp vương giả và sự may mắn.</p>
+    </div>
+  </div>
+
+  <div class="month-item reveal">
+    <div class="month-number">06</div>
+    <div class="month-img-wrapper"><img src="https://bizweb.dktcdn.net/100/500/453/files/tranh-hoa-sen-01.jpg?v=1698501047303"></div>
+    <div class="month-info">
+      <h2 class="month-name">Tháng Sáu</h2>
+      <span class="flower-type">Hoa Sen</span>
+      <p class="flower-desc">Bừng nở giữa hồ Tây, hoa sen mang cốt cách thanh cao giữa mùa hè oi ả.</p>
+    </div>
+  </div>
+
+  <div class="month-item reveal">
+    <div class="month-number">07</div>
+    <div class="month-img-wrapper"><img src="https://s.widget-club.com/images/YyiR86zpwIMIfrCZoSs4ulVD9RF3/2cb04f31d7ff886bfd283812b4d5e984/374e4633d9538559c1a20832b0e96978.jpg?q=70&w=500" class="month-img"></div>
+    <div class="month-info">
+      <h2 class="month-name">Tháng Bảy</h2>
+      <span class="flower-type">Hoa Oải Hương</span>
+      <p class="flower-desc">Sắc tím mộng mơ mang cả bầu trời Provence về trong không gian của bạn.</p>
+    </div>
+  </div>
+
+  <div class="month-item reveal">
+    <div class="month-number">08</div>
+    <div class="month-img-wrapper"><img src="https://cdn.cizucu.com/images/photos/szqp1ceiX8kA6ZaqyK4p.jpg?auto=format%2Ccompress&fit=max&w=384&q=90"></div>
+    <div class="month-info">
+      <h2 class="month-name">Tháng Tám</h2>
+      <span class="flower-type">Hoa Cẩm Tú Cầu</span>
+      <p class="flower-desc">Những quả cầu hoa rực rỡ sắc màu, thay lời tri ân chân thành sâu sắc.</p>
+    </div>
+  </div>
+
+  <div class="month-item reveal">
+    <div class="month-number">09</div>
+    <div class="month-img-wrapper"><img src="https://api.ajumagarden.com/Upload/WEBSITE_POSTS/Ajuma_cuc-hoa-mi-dalat1_1_20220812181031034.jpg"></div>
+    <div class="month-info">
+      <h2 class="month-name">Tháng Chín</h2>
+      <span class="flower-type">Hoa Cúc Họa Mi</span>
+      <p class="flower-desc">Những cánh hoa trắng mỏng manh báo hiệu mùa thu về, dịu dàng và tinh khôi.</p>
+    </div>
+  </div>
+
+  <div class="month-item reveal">
+    <div class="month-number">10</div>
+    <div class="month-img-wrapper"><img src="https://s.widget-club.com/images/YyiR86zpwIMIfrCZoSs4ulVD9RF3/dc660dcbbf8d8f938f7ae70760aede8e/82ffde683db1be6d51b48bd86eab257c.jpg?q=70&w=500" class="month-img"></div>
+    <div class="month-info">
+      <h2 class="month-name">Tháng Mười</h2>
+      <span class="flower-type">Hoa Cẩm Chướng</span>
+      <p class="flower-desc">Đại diện cho tình mẫu tử và sự quý mến, mang vẻ đẹp bền bỉ đầy sức sống.</p>
+    </div>
+  </div>
+
+  <div class="month-item reveal">
+    <div class="month-number">11</div>
+    <div class="month-img-wrapper"><img src="https://inkythuatso.com/uploads/thumbnails/800/2022/03/mon-qua-dac-biet-danh-cho-dip-sinh-nhat-nua-kia-22-10-39-49.jpg" class="month-img"></div>
+    <div class="month-info">
+      <h2 class="month-name">Tháng Mười Một</h2>
+      <span class="flower-type">Hoa Thạch Thảo</span>
+      <p class="flower-desc">Sắc tím thạch thảo giữa những ngày đông chớm lạnh, đượm vẻ thủy chung.</p>
+    </div>
+  </div>
+
+  <div class="month-item reveal">
+    <div class="month-number">12</div>
+    <div class="month-img-wrapper"><img src="https://cdn.cizucu.com/images/photos/KFzZNdk6mOkDJnVAqImm.jpg?auto=format%2Ccompress&fit=max&w=384&q=90"></div>
+    <div class="month-info">
+      <h2 class="month-name">Tháng Mười Hai</h2>
+      <span class="flower-type">Hoa Thủy Tiên</span>
+      <p class="flower-desc">Sắc trắng tinh khôi báo hiệu xuân sang, biểu tượng cho sự thành đạt và sum vầy.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-logo">Symphony Blooms</div>
+  <p style="font-size: .6rem; color: var(--muted); letter-spacing: 3px; text-transform: uppercase;">© 2026 Symphony Blooms · Artisan Floral Design</p>
+</footer>
+
+<script>
+    // --- CHUỘT LẤP LÁNH ---
+    document.addEventListener('mousemove', e => {
+        for (let i = 0; i < 2; i++) {
+            const sparkle = document.createElement('div');
+            sparkle.classList.add('sparkle');
+            document.body.appendChild(sparkle);
+            sparkle.style.left = `${e.clientX + (Math.random()-0.5)*15}px`;
+            sparkle.style.top = `${e.clientY + (Math.random()-0.5)*15}px`;
+            setTimeout(() => sparkle.remove(), 800);
+        }
+    });
+
+    // --- REVEAL ---
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) entry.target.classList.add('visible');
+        });
+    }, { threshold: 0.1 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+    
+    // --- NAV ---
+    window.addEventListener('scroll', () => {
+        const nav = document.getElementById('mainNav');
+        if (window.scrollY > 50) nav.classList.add('scrolled');
+        else nav.classList.remove('scrolled');
+    }, { passive: true });
+</script>
+</body>
+</html>

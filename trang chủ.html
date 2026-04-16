@@ -1,0 +1,213 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Symphony Blooms — Trang Chủ</title>
+<link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg-color: #121A12; /* Xanh rừng cực trầm */
+  --bg-accent: #1A241A; /* Màu nền cho các khối phụ */
+  --gold: #C9A96E; /* Trả lại tông Gold sáng để nổi bật trên nền tối */
+  --gold-light: #E8D5B0;
+  --gold-dark: #8B6914;
+  --cream: #FAF6EF; /* Màu chữ chính trên nền tối */
+  --muted: rgba(250, 246, 239, 0.6);
+  --white: #FFFFFF;
+}
+html{scroll-behavior:smooth;}
+/* Giấu con trỏ chuột mặc định trên toàn bộ trang */
+body{font-family: 'Quicksand', sans-serif; background:var(--bg-color); color:var(--cream); overflow-x:hidden; cursor: none;}
+a, button, [role="button"] { cursor: none; } /* Giấu luôn khi hover vào link */
+
+/* --- CSS CHO HIỆU ỨNG CHUỘT LẤP LÁNH (SPARKLE TRAIL) --- */
+.sparkle {
+  position: fixed;
+  width: 6px;  /* Kích thước hạt lấp lánh */
+  height: 6px;
+  background-color: var(--gold); /* Màu vàng */
+  border-radius: 50%; /* Dạng tròn */
+  pointer-events: none; /* Không cản trở click */
+  z-index: 99999; /* Luôn trên cùng */
+  /* Hiệu ứng mờ dần và thu nhỏ khi biến mất */
+  animation: sparkle-fade 0.8s linear forwards;
+  /* Tạo độ "bóng" cho hạt */
+  box-shadow: 0 0 5px var(--gold), 0 0 10px var(--gold-light);
+}
+
+/* Hiệu ứng lấp lánh ngẫu nhiên cho hạt */
+.sparkle::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: white;
+    border-radius: 50%;
+    opacity: 0;
+    animation: sparkle-glitter 0.3s inset infinite alternate;
+}
+
+@keyframes sparkle-fade {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+}
+
+@keyframes sparkle-glitter {
+    0% { opacity: 0; }
+    100% { opacity: 1; }
+}
+/* --------------------------------------------------- */
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:1.5rem 4rem;display:flex;align-items:center;justify-content:space-between;background:linear-gradient(to bottom,rgba(18,26,18,.95),transparent);backdrop-filter:blur(10px);transition:background .4s;}
+nav.scrolled{background:rgba(18,26,18,.98);border-bottom:1px solid rgba(201,169,110,.15);}
+.logo{font-family: 'Charmonman', cursive; font-size: 1.8rem; font-weight: 700; color: var(--gold); text-decoration: none; letter-spacing: 1px;}
+.logo span{color: var(--cream); font-weight: 400;}
+.nav-links{display:flex;gap:2.5rem;list-style:none;}
+.nav-links a{font-size:.75rem; font-weight:500; letter-spacing:.15em; text-transform:uppercase; color:var(--cream); text-decoration:none; opacity:.7; transition:.3s;}
+.nav-links a:hover,.nav-links a.active{opacity:1; color:var(--gold);}
+
+/* HERO */
+.hero{min-height:100vh; position:relative; display:flex; align-items:center; justify-content:center; text-align:center; padding: 0 2rem;}
+.hero-bg{position:absolute; inset:0; background: radial-gradient(circle at center, rgba(201,169,110,0.08) 0%, transparent 70%), var(--bg-color);}
+.hero-content{position:relative; z-index:2; animation:fadeUp 1.2s ease;}
+@keyframes fadeUp{from{opacity:0; transform:translateY(20px);} to{opacity:1; transform:translateY(0);}}
+
+.hero-tag{font-size:.7rem; letter-spacing:.5em; text-transform:uppercase; color:var(--gold); display:block; margin-bottom:1.5rem; font-weight: 600;}
+.hero-title{font-family: 'Charmonman', cursive; font-size: clamp(3.5rem, 10vw, 6.5rem); line-height: 1.1; margin-bottom: 2rem; color: var(--cream);}
+.hero-title em{font-style: normal; color: var(--gold); display: block; margin-top: -10px;}
+.hero-subtitle{font-size: 1.1rem; color: var(--muted); max-width: 550px; margin: 0 auto 3rem; line-height: 1.8; font-weight: 300; font-style: italic;}
+
+.btn-primary{display:inline-block; padding: 1.1rem 3.5rem; background: var(--gold); color: #121A12; text-decoration: none; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; transition: .4s; border-radius: 50px; font-weight: 700;}
+.btn-primary:hover{background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 10px 25px rgba(0,0,0,0.3);}
+.btn-ghost{display:inline-block; padding: 1.1rem 3.5rem; border: 1px solid var(--gold); color: var(--gold); text-decoration: none; font-size: .7rem; letter-spacing: .2em; text-transform: uppercase; margin-left: 1rem; transition: .4s; border-radius: 50px;}
+.btn-ghost:hover{background: rgba(201, 169, 110, 0.1); color: var(--gold-light);}
+
+/* FEATURES */
+.features{padding:8rem 4rem; background: var(--bg-accent); position: relative;}
+.features::before{content:''; position:absolute; top:0; left:0; right:0; height:1px; background: linear-gradient(to right, transparent, rgba(201,169,110,0.2), transparent);}
+.features-grid{max-width:1100px; margin:0 auto; display:grid; grid-template-columns:repeat(3,1fr); gap:4rem;}
+.feature-item{text-align:center;}
+.feature-icon{font-size:2rem; color:var(--gold); margin-bottom:1.5rem; display:block; opacity: 0.8;}
+.feature-title{font-family: 'Charmonman', cursive; font-size:1.6rem; color:var(--gold-light); margin-bottom:1rem;}
+.feature-text{font-size:.85rem; line-height:1.8; color:var(--muted); font-weight: 400;}
+
+/* QUOTE */
+.quote-section{padding:10rem 4rem; text-align:center; background: var(--bg-color);}
+.big-quote{font-family: 'Charmonman', cursive; font-size: clamp(2rem, 4vw, 3rem); color: var(--cream); max-width: 900px; margin: 0 auto 2rem; line-height: 1.5;}
+.big-quote em{color: var(--gold); font-style: normal;}
+
+/* FOOTER */
+footer{padding:4rem; border-top: 1px solid rgba(201,169,110,0.1); display:flex; justify-content:space-between; align-items:center; background: #0D130D;}
+.footer-logo{font-family: 'Charmonman', cursive; font-size: 1.5rem; color: var(--gold);}
+.footer-copy{font-size: .65rem; color: var(--muted); letter-spacing: 2px; font-weight: 400;}
+
+.reveal{opacity:0; transform:translateY(30px); transition: 1s cubic-bezier(0.22, 1, 0.36, 1);}
+.reveal.visible{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav id="mainNav">
+  <a href="index.html" class="logo">Symphony <span>Blooms</span></a>
+  <ul class="nav-links">
+<li><a href="index.html" class="active">Trang Chủ</a></li>
+    <li><a href="hoa-12-thang.html">Hoa 12 Tháng</a></li>
+    <li><a href="bo-suu-tap.html">Bộ Sưu Tập</a></li>
+    <li><a href="nghe-thuat.html">Nghệ Thuật</a></li>
+    <li><a href="lien-he.html">Liên Hệ</a></li>
+  </ul>
+  <a href="lien-he.html" class="nav-cta" style="font-family: 'Quicksand', sans-serif; font-weight: 600; text-decoration: none; color: var(--gold); border: 1px solid var(--gold); padding: .6rem 1.2rem; font-size: .7rem; letter-spacing: 1px; border-radius: 50px;">LIÊN HỆ</a>
+</nav>
+
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <span class="hero-tag">✦ Maison de Fleurs · Hà Nội ✦</span>
+    <h1 class="hero-title">Vẻ Đẹp<br><em>Vĩnh Cửu</em></h1>
+    <p class="hero-subtitle">Mỗi nhành hoa là một bản giao hưởng của bóng tối và ánh sáng. Khơi nguồn cảm hứng bất tận từ nghệ thuật cắm hoa đương đại.</p>
+    <div class="hero-btns">
+      <a href="#" class="btn-primary">Xem Sản Phẩm</a>
+      <a href="#" class="btn-ghost">Tư Vấn Riêng</a>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="features-grid">
+    <div class="feature-item reveal">
+      <span class="feature-icon">✦</span>
+      <h3 class="feature-title">Tinh Tuyển</h3>
+      <p class="feature-text">Những loại hoa quý hiếm được nhập khẩu và bảo quản trong điều kiện khắt khe nhất.</p>
+    </div>
+    <div class="feature-item reveal">
+      <span class="feature-icon">⟡</span>
+      <h3 class="feature-title">Độc Bản</h3>
+      <p class="feature-text">Mỗi tác phẩm là duy nhất, phản chiếu phong cách sống thượng lưu của chủ nhân.</p>
+    </div>
+    <div class="feature-item reveal">
+      <span class="feature-icon">◈</span>
+      <h3 class="feature-title">Giao Hỏa Tốc</h3>
+      <p class="feature-text">Đảm bảo hoa luôn rạng rỡ và tươi mới với quy trình vận chuyển chuyên biệt.</p>
+    </div>
+  </div>
+</section>
+
+<section class="quote-section reveal">
+  <p class="big-quote">"Trong bóng tối sâu thẳm nhất, <em>Vẻ Đẹp</em> của hoa mới thực sự tỏa sáng rạng ngời."</p>
+  <span style="letter-spacing: 4px; font-size: .65rem; color: var(--gold); font-weight: 600; text-transform: uppercase;">The Art of Symphony Blooms</span>
+</section>
+
+<footer>
+  <div class="footer-logo">Symphony Blooms</div>
+  <div class="footer-copy">© 2026 Symphony Blooms · NGHỆ THUẬT HOA CAO CẤP</div>
+</footer>
+
+<script>
+// --- JAVASCRIPT MỚI CHO HIỆU ỨNG LẤP LÁNH ---
+document.addEventListener('mousemove', e => {
+  // Tạo 2 hạt cùng lúc để tăng độ lung linh
+  for (let i = 0; i < 2; i++) {
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+    document.body.appendChild(sparkle);
+
+    // Vị trí chuột
+    const x = e.clientX;
+    const y = e.clientY;
+
+    // Thêm một chút ngẫu nhiên vào vị trí để tạo hiệu ứng "bay"
+    const offsetX = (Math.random() - 0.5) * 15; // Ngẫu nhiên -7.5px đến 7.5px
+    const offsetY = (Math.random() - 0.5) * 15;
+
+    sparkle.style.left = `${x + offsetX}px`;
+    sparkle.style.top = `${y + offsetY}px`;
+
+    // Ngẫu nhiên hóa kích thước hạt một chút (từ 3px đến 7px)
+    const size = Math.random() * 4 + 3;
+    sparkle.style.width = `${size}px`;
+    sparkle.style.height = `${size}px`;
+
+    // Tự động xóa hạt sau khi animation kết thúc (0.8s) để tránh nặng trang
+    setTimeout(() => {
+      sparkle.remove();
+    }, 800);
+  }
+});
+// ----------------------------------------------------
+
+// GIỮ NGUYÊN CÁC SCRIPT CŨ
+window.addEventListener('scroll',()=>document.getElementById('mainNav').classList.toggle('scrolled',scrollY>50));
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(r=>obs.observe(r));
+</script>
+
+</body>
+</html>

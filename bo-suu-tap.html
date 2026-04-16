@@ -1,0 +1,251 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bộ sưu tập - Symphony Blooms </title>
+<link href="https://fonts.googleapis.com/css2?family=Charmonman:wght@400;700&family=Quicksand:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --bg-color: #121A12;
+  --gold: #C9A96E; 
+  --gold-light: #E8D5B0;
+  --cream: #FAF6EF;
+  --muted: rgba(250, 246, 239, 0.5);
+}
+
+body, html {
+  margin: 0; padding: 0; height: 100%; width: 100%;
+  background: var(--bg-color);
+  font-family: 'Quicksand', sans-serif;
+  color: var(--cream);
+  overflow: hidden;
+  cursor: none;
+}
+
+/* --- HIỆU ỨNG CHUỘT LẤP LÁNH (SPARKLE) --- */
+.sparkle {
+  position: fixed; width: 6px; height: 6px;
+  background-color: var(--gold); border-radius: 50%;
+  pointer-events: none; z-index: 99999;
+  animation: sparkle-fade 0.8s linear forwards;
+  box-shadow: 0 0 5px var(--gold), 0 0 10px var(--gold-light);
+}
+@keyframes sparkle-fade {
+  0% { transform: translate(-50%, -50%) scale(1); opacity: 1; }
+  100% { transform: translate(-50%, -50%) scale(0); opacity: 0; }
+}
+
+/* --- NAV (PHỤ LỤC GIỐNG TRANG CHỦ) --- */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000; 
+  padding: 1.5rem 4rem; display: flex; align-items: center; justify-content: space-between;
+  background: linear-gradient(to bottom, rgba(18,26,18,.95), transparent);
+  backdrop-filter: blur(10px);
+}
+.logo { font-family: 'Charmonman', cursive; font-size: 1.8rem; font-weight: 700; color: var(--gold); text-decoration: none; }
+.logo span { color: var(--cream); font-weight: 400; }
+.nav-links { display: flex; gap: 2.5rem; list-style: none; }
+.nav-links a { font-size: .75rem; letter-spacing: .15em; text-transform: uppercase; color: var(--cream); text-decoration: none; opacity: .7; transition: .3s; }
+.nav-links a:hover, .nav-links a.active { opacity: 1; color: var(--gold); }
+.nav-cta {
+  font-weight: 600; text-decoration: none; color: var(--gold); border: 1px solid var(--gold); 
+  padding: .6rem 1.2rem; font-size: .7rem; border-radius: 50px; transition: 0.3s;
+}
+.nav-cta:hover { background: var(--gold); color: var(--bg-color); }
+
+/* --- CẤU TRÚC CUỘN NGANG ĐỐI XỨNG --- */
+.horizontal-scroll-wrapper {
+  display: flex; height: 100vh; width: fit-content;
+  will-change: transform;
+  transition: transform 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+.slide {
+  width: 100vw; height: 100vh; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; position: relative;
+}
+
+/* NỘI DUNG ĐỐI XỨNG TÂM */
+.product-centered {
+  text-align: center;
+  max-width: 800px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 2;
+}
+
+.showcase-img-wrap { 
+  width: 45vw; height: 45vh; /* Kích thước ảnh cân đối */
+  margin-bottom: 1.5rem; overflow: hidden; border-radius: 12px;
+  border: 1px solid rgba(201,169,110,0.1);
+  box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+}
+.showcase-img { width: 100%; height: 100%; object-fit: cover; transition: 1.5s; }
+.slide:hover .showcase-img { transform: scale(1.08); }
+
+/* LÀM BÉ CHỮ THEO YÊU CẦU */
+.showcase-tag { font-size: .6rem; letter-spacing: 5px; color: var(--gold); text-transform: uppercase; margin-bottom: 0.8rem; font-weight: 600; }
+.showcase-title { font-family: 'Charmonman', cursive; font-size: clamp(1.8rem, 3.5vw, 2.8rem); margin-bottom: 0.8rem; color: var(--cream); }
+.showcase-desc { font-size: 0.85rem; line-height: 1.6; color: var(--muted); max-width: 500px; margin-bottom: 1.5rem; font-style: italic; }
+
+.btn-detail {
+  padding: 0.8rem 2.2rem; border: 1px solid var(--gold); color: var(--gold);
+  text-decoration: none; font-size: 0.65rem; letter-spacing: 2px; text-transform: uppercase;
+  transition: 0.4s; border-radius: 50px;
+}
+.btn-detail:hover { background: var(--gold); color: var(--bg-color); }
+
+/* --- ĐIỀU HƯỚNG --- */
+.page-nav { position: fixed; bottom: 5vh; left: 50%; transform: translateX(-50%); display: flex; gap: 12px; z-index: 100; }
+.page-dot { width: 35px; height: 1px; background: rgba(201,169,110,0.15); transition: 0.6s; }
+.page-dot.active { background: var(--gold); width: 70px; height: 2px; }
+
+.scroll-hint {
+  position: fixed; bottom: 5vh; right: 4rem; font-size: 0.55rem; 
+  letter-spacing: 3px; text-transform: uppercase; color: var(--gold); opacity: 0.4;
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="index.html" class="logo">Symphony <span>Blooms</span></a>
+  <ul class="nav-links">
+    <li><a href="index.html">Trang Chủ</a></li>
+    <li><a href="hoa-12-thang.html">Hoa 12 Tháng</a></li>
+    <li><a href="bo-suu-tap.html" class="active">Bộ Sưu Tập</a></li>
+    <li><a href="nghe-thuat.html">Nghệ Thuật</a></li>
+    <li><a href="lien-he.html">Liên Hệ</a></li>
+  </ul>
+  <a href="lien-he.html" class="nav-cta">LIÊN HỆ</a>
+</nav>
+
+<div class="horizontal-scroll-wrapper" id="scrollWrapper">
+  
+  <section class="slide">
+    <div class="product-centered">
+      <span class="showcase-tag">✦ Bridal Art ✦</span>
+      <h2 class="showcase-title">David Austin</h2>
+      <div class="showcase-img-wrap">
+        <img src="https://cuahangdautaydalat.com/files/sanpham/81/1/jpg/hoa-hong-claire.jpg">
+      </div>
+      <p class="showcase-desc">Sự tinh khiết của Hồng David Austin trắng muốt.</p>
+      <a href="#" class="btn-detail">Chi Tiết</a>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="product-centered">
+      <span class="showcase-tag">✦ Orchid Prestige ✦</span>
+      <h2 class="showcase-title">Calla Lily</h2>
+      <div class="showcase-img-wrap">
+        <img src="https://hoatuongnguyen.com/wp-content/uploads/2025/06/z6724739460253_6610a6a132a452ff437e584a27051a57-300x300.jpg">
+      </div>
+      <p class="showcase-desc">Vẻ đẹp thanh tao, tối giản của hoa Rum mang hơi thở đương đại, tượng trưng cho sự hồi sinh và vẻ đẹp vĩnh cửu.</p>
+      <a href="#" class="btn-detail">Chi Tiết</a>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="product-centered">
+      <span class="showcase-tag">✦ Luxury Box ✦</span>
+      <h2 class="showcase-title">Velvet Romance</h2>
+      <div class="showcase-img-wrap">
+        <img src="https://file.hstatic.net/200000427529/file/hoa-hong-ecuador-6_c3705dc328c2488c99a57c25cd8be80f.jpg">
+      </div>
+      <p class="showcase-desc">Sắc đỏ thẫm kiêu sa của hồng Ecuador nhung đỏ là hiện thân của tình yêu mãnh liệt, nồng cháy và vẻ đẹp vương giả không thể thay thế.</p>
+      <a href="#" class="btn-detail">Chi Tiết</a>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="product-centered">
+      <span class="showcase-tag">✦ Seasonal Spring ✦</span>
+      <h2 class="showcase-title">Aurore Tulip</h2>
+      <div class="showcase-img-wrap">
+        <img src="https://dulichdaiviet.vn/uploaded/chiemnguongvedepcuavuontuliplonnhachaua2.jpg">
+      </div>
+      <p class="showcase-desc">Tulip cánh kép nhập khẩu trực tiếp từ Hà Lan với sắc màu bình minh.</p>
+      <a href="#" class="btn-detail">Chi Tiết</a>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="product-centered">
+      <span class="showcase-tag">✦ Event Design ✦</span>
+      <h2 class="showcase-title">May Bells</h2>
+      <div class="showcase-img-wrap">
+        <img src="https://depkhongtuong.com/uploads/noidung/images/baiviet/hoa-lan-chuong2.jpg">
+      </div>
+      <p class="showcase-desc">Những đóa Linh Lan hình chuông nhỏ nhắn là biểu tượng của sự thuần khiết, hạnh phúc tìm về và vẻ đẹp thanh cao đầy tinh tế.</p>
+      <a href="#" class="btn-detail">Chi Tiết</a>
+    </div>
+  </section>
+
+  <section class="slide">
+    <div class="product-centered">
+      <span class="showcase-tag">✦ Minimalist Style ✦</span>
+      <h2 class="showcase-title">Moth Orchid</h2>
+      <div class="showcase-img-wrap">
+        <img src="https://hoalan360.com/upload/UploadFiles/images/hinh-anh-hoa-lan-ho-diep-tuong-trung-cho-su-hoan-thien-va-sac-dep.jpg">
+      </div>
+      <p class="showcase-desc">Lan hồ điệp mang vẻ đẹp đối xứng hoàn hảo và sang trọng, là biểu tượng cho sự thịnh vượng, vẻ đẹp tinh tế và tình yêu vĩnh cửu.</p>
+      <a href="#" class="btn-detail">Chi Tiết</a>
+    </div>
+  </section>
+
+</div>
+
+<div class="page-nav" id="pageNav">
+  <div class="page-dot active"></div>
+  <div class="page-dot"></div>
+  <div class="page-dot"></div>
+  <div class="page-dot"></div>
+  <div class="page-dot"></div>
+  <div class="page-dot"></div>
+</div>
+
+<div class="scroll-hint">Cuộn ngang để khám phá</div>
+
+<script>
+// Chuột lấp lánh vàng kim
+document.addEventListener('mousemove', e => {
+  for (let i = 0; i < 2; i++) {
+    const sparkle = document.createElement('div');
+    sparkle.classList.add('sparkle');
+    document.body.appendChild(sparkle);
+    sparkle.style.left = `${e.clientX + (Math.random()-0.5)*15}px`;
+    sparkle.style.top = `${e.clientY + (Math.random()-0.5)*15}px`;
+    setTimeout(() => sparkle.remove(), 800);
+  }
+});
+
+// Logic Cuộn Ngang Mượt Mà
+const wrapper = document.getElementById('scrollWrapper');
+const dots = document.querySelectorAll('.page-dot');
+let currentSlide = 0;
+const totalSlides = 6;
+let isAnimating = false;
+
+window.addEventListener('wheel', (e) => {
+  if (isAnimating) return;
+  if (e.deltaY > 0 && currentSlide < totalSlides - 1) currentSlide++;
+  else if (e.deltaY < 0 && currentSlide > 0) currentSlide--;
+  else return;
+
+  isAnimating = true;
+  wrapper.style.transform = `translateX(-${currentSlide * 100}vw)`;
+  
+  dots.forEach((dot, i) => {
+    dot.classList.toggle('active', i === currentSlide);
+  });
+
+  setTimeout(() => isAnimating = false, 1200);
+}, { passive: false });
+
+// Chạm (Swipe) cho Mobile nếu cần thiết có thể thêm vào đây
+</script>
+</body>
+</html>
